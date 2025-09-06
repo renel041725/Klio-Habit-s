@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Habit</title>
+  <link rel="icon" type="images/png" href="logo.png">
+  <style>
+    body { font-family: "Segoe UI", sans-serif; display:flex; justify-content:center; align-items:center; min-height:100vh; background:#f3f4f6; }
+    .card { background:white; padding:2rem; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); width:300px; }
+    input, textarea { width:100%; padding:.5rem; margin:.5rem 0; border:1px solid #ccc; border-radius:8px; }
+    button { background:#4f46e5; color:white; padding:.6rem 1rem; border:none; border-radius:8px; cursor:pointer; }
+    button:hover { background:#4338ca; }
+  </style>
+</head>
+<body style="background-color: lightgreen;">
+    <center>
+  <div class="card">
+    <img height="300" src="logo.png">
+    <h2>Create Your Habit</h2>
+    <input id="habitName" placeholder="Habit Name">
+    <input id="habitEmoji" placeholder="Emoji (e.g. 🏃)">
+    <textarea id="habitDesc" placeholder="Description"></textarea>
+    <button id="createBtn">Create</button>
+  </div>
+</center>
+  <script>
+    document.getElementById("createBtn").onclick = () => {
+      const name = document.getElementById("habitName").value;
+      const emoji = document.getElementById("habitEmoji").value || "✅";
+      const desc = document.getElementById("habitDesc").value;
+      if (!name) return alert("Please enter a habit name");
+      const habits = JSON.parse(localStorage.getItem("habits") || "[]");
+      habits.push({ name, emoji, desc });
+      localStorage.setItem("habits", JSON.stringify(habits));
+      window.location.href = "kliohabits.html";
+    };
+  </script>
+</body>
+</html>

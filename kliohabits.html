@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klio Habits</title>
+  <link rel="icon" type="images/png" href="logo.png">
+
+  <style>
+    body { 
+      margin:0; font-family:"Segoe UI",sans-serif; background:linear-gradient(135deg,#dbeafe,#ede9fe); 
+      display:flex; flex-direction:column; align-items:center; min-height:100vh; padding:2rem; 
+    }
+    h1 { font-size:2.2rem; margin-bottom:1rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1rem; width:100%; max-width:900px; }
+    .list {
+      background:white; border-radius:12px; padding:1rem;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+      display:flex; justify-content:space-between; align-items:center;
+    }
+    .list span { cursor:pointer; flex-grow:1; }
+    .cta { margin-top:2rem; display:flex; gap:1rem; }
+    button { 
+      background:#4f46e5; color:white; font-size:1rem; padding:.4rem .8rem; border:none; 
+      border-radius:8px; cursor:pointer; 
+    }
+    button:hover { background:#4338ca; }
+    .deleteBtn { background:#ef4444; }
+    .deleteBtn:hover { background:#b91c1c; }
+
+    /* Red Habits Button */
+    .habitsBtn {
+      background: #ef4444;
+      border-radius: 12px;
+      padding: 10px 20px;
+      font-size: 1.05rem;
+      transition: 0.3s;
+    }
+    .habitsBtn:hover {
+      background: #b91c1c;
+      transform: scale(1.05);
+    }
+
+    /* Blue social buttons */
+    .blue-btn {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 14px 36px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+      transition: all 0.3s ease;
+    }
+    .blue-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    }
+    .blue-btn:active {
+      transform: scale(0.96);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <h1>Klio Habits (Website)</h1>
+  <img height="300" src="logo.png">
+  <div class="grid" id="listGrid"></div>
+
+  <div class="cta">
+    <!-- New Habits button -->
+    <button id="habitsBtn" class="habitsBtn">Habits</button>
+    <button id="createListBtn">Create List</button>
+  </div>
+
+  <script>
+    const listGrid = document.getElementById("listGrid");
+    const createListBtn = document.getElementById("createListBtn");
+    const habitsBtn = document.getElementById("habitsBtn");
+
+    // Ensure Original List exists
+    let lists = JSON.parse(localStorage.getItem("lists") || "[]");
+    if (!lists.some(l => l.name === "Original List")) {
+      lists.push({ name: "Original List", habits: [] });
+      localStorage.setItem("lists", JSON.stringify(lists));
+    }
+
+    function render() {
+      listGrid.innerHTML = "";
+      lists = JSON.parse(localStorage.getItem("lists") || "[]");
+
+      lists.forEach((list, index) => {
+        const div = document.createElement("div");
+        div.className = "list";
+
+        const span = document.createElement("span");
+        span.textContent = `📂 ${list.name}`;
+        span.onclick = () => {
+          localStorage.setItem("activeList", list.name);
+          window.location.href = "list.html";
+        };
+
+        div.appendChild(span);
+
+        // Allow deleting custom lists (not Original List)
+        if (list.name !== "Original List") {
+          const delBtn = document.createElement("button");
+          delBtn.className = "deleteBtn";
+          delBtn.textContent = "Delete";
+          delBtn.onclick = (e) => {
+            e.stopPropagation();
+            if(confirm(`Delete list "${list.name}"? This cannot be undone.`)) {
+              lists.splice(index, 1);
+              localStorage.setItem("lists", JSON.stringify(lists));
+              render();
+            }
+          };
+          div.appendChild(delBtn);
+        }
+
+        listGrid.appendChild(div);
+      });
+    }
+    render();
+
+    // Buttons
+    habitsBtn.onclick = () => {
+      window.location.href = "habitshowing.html";
+    };
+
+    createListBtn.onclick = () => {
+      window.location.href = "makelist.html";
+    };
+  </script>
+
+  <br/><br/>
+  <p>Created By Renel. Since 2025</p>
+
+  <a href="https://github.com/renel041725" target="_blank">
+    <button class="blue-btn">GitHub</button>
+  </a>
+  <br/><br/>
+  <a href="https://scratch.mit.edu/users/PurpleB3rr9/" target="_blank">
+    <button class="blue-btn">Scratch</button>
+  </a>
+  <br/><br/>
+  <a href="https://open.spotify.com/user/3164aedfe7robyqk2spl5e73gzla" target="_blank">
+    <button class="blue-btn">Spotify</button>
+  </a>
+  <br/><br/>
+  <a href="https://www.roblox.com/users/8174813800/profile" target="_blank">
+    <button class="blue-btn">Roblox</button>
+  </a>
+  <br/><br/>
+</body>
+</html>

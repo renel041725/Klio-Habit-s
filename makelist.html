@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create List</title>
+  <link rel="icon" type="images/png" href="logo.png">
+  <style>
+    body { font-family:"Segoe UI",sans-serif; display:flex; justify-content:center; align-items:center; min-height:100vh; background:#f3f4f6; }
+    .card { background:white; padding:2rem; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); width:300px; }
+    input { width:100%; padding:.5rem; margin:.5rem 0; border:1px solid #ccc; border-radius:8px; }
+    button { background:#4f46e5; color:white; padding:.6rem 1rem; border:none; border-radius:8px; cursor:pointer; margin-top:.5rem; width:100%; }
+    button:hover { background:#4338ca; }
+  </style>
+</head>
+<body>
+    <img height="300" src="logo.png">
+  <div class="card">
+    <h2>Create List</h2>
+    <input id="listName" placeholder="List Name (e.g. Groceries)">
+    <button id="createBtn">Create</button>
+  </div>
+
+  <script>
+    document.getElementById("createBtn").onclick = () => {
+      const name = document.getElementById("listName").value.trim();
+      if (!name) return alert("Please enter a list name");
+
+      let lists = JSON.parse(localStorage.getItem("lists") || "[]");
+      if (lists.some(l => l.name === name)) return alert("List already exists!");
+      lists.push({ name, habits: [] });
+      localStorage.setItem("lists", JSON.stringify(lists));
+      localStorage.setItem("activeList", name);
+      window.location.href = "list.html";
+    };
+  </script>
+</body>
+</html>

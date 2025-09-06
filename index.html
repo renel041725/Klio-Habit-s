@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klio Habit's Welcome</title>
+<style>
+    /* Reset */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body, html {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    /* Background gradient */
+    body {
+        background: linear-gradient(135deg, #6e45e2, #88d3ce);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        color: #fff;
+        position: relative;
+    }
+
+    /* Particle canvas */
+    canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 0;
+    }
+
+    /* Content container */
+    .content {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        animation: fadeIn 2s ease forwards;
+    }
+
+    h1 {
+        font-size: 3rem;
+        margin-bottom: 2rem;
+        opacity: 0;
+        animation: fadeInUp 2s forwards;
+    }
+
+    @keyframes fadeIn {
+        to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+        0% { opacity: 0; transform: translateY(20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn {
+        padding: 15px 40px;
+        background: rgba(255,255,255,0.2);
+        border: 2px solid #fff;
+        border-radius: 50px;
+        color: #fff;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: #fff;
+        color: #6e45e2;
+    }
+</style>
+</head>
+<body>
+  <img height="300" src="logo.png">
+<canvas id="bgCanvas"></canvas>
+
+<div class="content">
+    <h1>Welcome, to Klio Habit's.</h1>
+    <button class="btn" onclick="location.href='kliohabits.html'">Continue</button>
+</div>
+
+<script>
+    // Animated particles
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let particlesArray;
+
+    function initCanvas(){
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        particlesArray = [];
+        for(let i = 0; i < 100; i++){
+            particlesArray.push({
+                x: Math.random()*canvas.width,
+                y: Math.random()*canvas.height,
+                size: Math.random()*3 + 1,
+                speedX: (Math.random() - 0.5)*1,
+                speedY: (Math.random() - 0.5)*1
+            });
+        }
+    }
+
+    function animateParticles(){
+        ctx.clearRect(0,0,canvas.width, canvas.height);
+        particlesArray.forEach(p => {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+            ctx.fillStyle = 'rgba(255,255,255,0.7)';
+            ctx.fill();
+
+            p.x += p.speedX;
+            p.y += p.speedY;
+
+            if(p.x < 0 || p.x > canvas.width) p.speedX = -p.speedX;
+            if(p.y < 0 || p.y > canvas.height) p.speedY = -p.speedY;
+        });
+        requestAnimationFrame(animateParticles);
+    }
+
+    window.addEventListener('resize', initCanvas);
+
+    initCanvas();
+    animateParticles();
+</script>
+</body>
+</html>
